@@ -10,6 +10,8 @@ import { API_MODELS, apiError, CORS, preflight, type ApiModel } from "@/lib/open
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+// Long answers (Deep Think) can take minutes; serverless hosts stop requests sooner unless allowed.
+export const maxDuration = 300;
 
 const Body = z.object({
   model: z.string().default("si-fast"),

@@ -16,6 +16,8 @@ import { AIError, modelFor, streamChat, systemPrompt, type ChatMessage } from "@
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+// Long answers (Deep Think) can take minutes; serverless hosts stop requests sooner unless allowed.
+export const maxDuration = 300;
 
 const Body = z.object({
   conversationId: z.string().uuid().optional(),

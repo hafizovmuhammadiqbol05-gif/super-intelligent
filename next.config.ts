@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
   output: process.env.BUILD_STANDALONE ? "standalone" : undefined,
   // PGlite and pg are server-only packages; keep them out of the bundler.
   serverExternalPackages: ["@electric-sql/pglite", "pg", "unpdf", "mammoth"],
+  // Database migrations are read from ./drizzle at runtime: make sure hosting platforms (Vercel) ship them.
+  outputFileTracingIncludes: { "/**/*": ["./drizzle/**/*"] },
   poweredByHeader: false,
   devIndicators: false,
   async headers() {
