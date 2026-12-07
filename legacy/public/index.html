@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>SI — Super Intelligent</title>
+  <meta name="description" content="SI is a super intelligent AI assistant. Ask anything, in any language." />
+  <meta name="theme-color" content="#0b0d12" />
+  <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a href="#input" class="skip-link" data-i18n="skip">Skip to message box</a>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Conversations">
+      <div class="sidebar-head">
+        <div class="brand"><img src="/logo.svg" alt="" width="28" height="28" /><span>SI</span></div>
+        <button class="icon-btn only-mobile" id="closeSidebar" aria-label="Close menu">✕</button>
+      </div>
+      <button class="new-chat" id="newChat">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        <span data-i18n="newChat">New chat</span>
+      </button>
+      <input class="search" id="search" type="search" data-i18n-ph="search" placeholder="Search chats" aria-label="Search chats" />
+      <nav class="history" id="history"></nav>
+      <div class="sidebar-foot">
+        <label class="field">
+          <span data-i18n="language">Language</span>
+          <select id="lang" aria-label="Language"></select>
+        </label>
+        <button class="foot-btn" id="themeToggle"><span id="themeIcon">◐</span> <span data-i18n="theme">Theme</span></button>
+        <button class="foot-btn danger" id="clearAll" data-i18n="clearAll">Clear all chats</button>
+      </div>
+    </aside>
+    <div class="backdrop" id="backdrop"></div>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn only-mobile" id="openSidebar" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="mode-switch" role="radiogroup" aria-label="Mode">
+          <button role="radio" aria-checked="true" data-mode="fast" class="active"><span>⚡</span> <span data-i18n="fast">Fast</span></button>
+          <button role="radio" aria-checked="false" data-mode="think"><span>🧠</span> <span data-i18n="think">Deep Think</span></button>
+        </div>
+        <button class="icon-btn" id="newChatTop" aria-label="New chat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </button>
+      </header>
+
+      <section class="chat" id="chat" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <img src="/logo.svg" alt="" width="64" height="64" class="welcome-logo" />
+          <h1 data-i18n="hello">How can I help you today?</h1>
+          <p class="muted" data-i18n="sub">Ask anything — in any language.</p>
+          <div class="suggestions" id="suggestions"></div>
+        </div>
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="composer">
+          <textarea id="input" rows="1" data-i18n-ph="placeholder" placeholder="Message SI…" aria-label="Message"></textarea>
+          <button type="button" class="icon-btn mic" id="micBtn" aria-label="Voice input" title="Voice input">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>
+          </button>
+          <button type="submit" class="send" id="sendBtn" aria-label="Send" disabled>
+            <svg id="sendIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            <svg id="stopIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" hidden><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+          </button>
+        </form>
+        <p class="disclaimer" data-i18n="disclaimer">SI can make mistakes. Check important information.</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

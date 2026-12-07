@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SI — Offline</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b0d12; color: #e8eaf0;
+         font-family: system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; padding: 16px; }
+  @media (prefers-color-scheme: light) { body { background: #fff; color: #14161b; } p { color: #6b7280; } }
+  img { width: 64px; height: 64px; border-radius: 16px; }
+  h1 { font-size: 22px; margin: 18px 0 6px; }
+  p { color: #8b93a7; margin: 4px 0; line-height: 1.5; }
+  button { margin-top: 18px; padding: 11px 22px; border: 0; border-radius: 12px; font: inherit; font-weight: 600;
+           color: #fff; background: linear-gradient(135deg, #6d4aff, #8b5cf6); cursor: pointer; }
+</style>
+</head>
+<body>
+  <main>
+    <img src="/icon-192.png" alt="SI">
+    <h1>You're offline</h1>
+    <p>SI needs an internet connection to answer. Check your connection and try again.</p>
+    <p lang="ru">Нет подключения к интернету.</p>
+    <p lang="uz">Internetga ulanish yoʻq.</p>
+    <button onclick="location.reload()">Try again</button>
+  </main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "name": "si",
+  "version": "0.2.0",
+  "private": true,
+  "description": "SI — Super Intelligent AI platform",
+  "scripts": {
+    "dev": "next dev -p 3002",
+    "build": "next build",
+    "start": "next start -p 3002",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "check-keys": "node scripts/check-keys.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "load-test": "node scripts/load-test.mjs"
+  },
+  "overrides": {
+    "postcss": "^8.5.34"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.0",
+    "dompurify": "^3.5.0",
+    "drizzle-orm": "^0.45.4",
+    "highlight.js": "^11.12.0",
+    "mammoth": "^1.13.0",
+    "marked": "^18.3.0",
+    "next": "^15.5.29",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "unpdf": "^2.2.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "^5.9.3"
+  }
+}

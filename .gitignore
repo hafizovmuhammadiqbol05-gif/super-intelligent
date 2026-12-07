@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local database (contains users' data) — never upload
+.data/
+
+# Secrets — never upload
+.env
+.env.*
+!.env.example
+
+# Logs (may contain emails and links)
+*.log
+
+# Local tool settings
+.claude/

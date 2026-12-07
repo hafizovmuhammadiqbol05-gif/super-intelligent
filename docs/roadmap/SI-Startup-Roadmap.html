@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SI — Startup Roadmap</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+  :root { --ink:#14161b; --muted:#5b6474; --line:#e3e6ec; --accent:#6d4aff; --accent2:#22d3ee; --soft:#f5f6fa;
+          --done:#16a34a; --part:#d97706; --todo:#64748b; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Inter, Arial, sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.45; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 6px; letter-spacing: -.3px; }
+  h2 { font-size: 15pt; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--accent); break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 14px 0 6px; break-after: avoid; }
+  p { margin: 5px 0; }
+  .muted { color: var(--muted); }
+  section { break-before: page; }
+  section.flow { break-before: auto; margin-top: 18px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 10px; font-size: 9.1pt; }
+  th { background: var(--soft); text-align: left; font-weight: 600; color: #333a46; }
+  th, td { border: 1px solid var(--line); padding: 5px 7px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  .pill { display: inline-block; font-size: 7.8pt; font-weight: 700; padding: 1px 7px; border-radius: 99px; white-space: nowrap; color: #fff; }
+  .done { background: var(--done); } .part { background: var(--part); } .todo { background: var(--todo); }
+  .new { background: var(--accent); }
+  .num { font-weight: 700; color: var(--accent); white-space: nowrap; }
+  ul { margin: 4px 0 6px; padding-left: 18px; } li { margin: 2px 0; }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; margin: 8px 0; background: #fff; break-inside: avoid; }
+  .box.note { border-left: 4px solid var(--part); background: #fffbf3; }
+  .box.key { border-left: 4px solid var(--accent); background: #f8f6ff; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .kpi b { display: block; font-size: 15pt; color: var(--accent); }
+  .area { border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; margin: 8px 0; break-inside: avoid; }
+  .area h4 { margin: 0 0 4px; font-size: 10.6pt; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .area .row { display: grid; grid-template-columns: 92px 1fr; gap: 6px; margin: 2px 0; }
+  .area .row > span:first-child { color: var(--muted); font-weight: 600; font-size: 8.8pt; }
+  /* cover */
+  .cover { height: 260mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .logo { width: 70px; height: 70px; border-radius: 18px; background: linear-gradient(135deg, var(--accent), var(--accent2));
+          color: #fff; font-weight: 800; font-size: 28pt; display: flex; align-items: center; justify-content: center; }
+  .cover h1 { font-size: 34pt; margin-top: 26px; }
+  .cover .sub { font-size: 14pt; color: var(--muted); margin-top: 6px; }
+  .band { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); margin: 22px 0; width: 120px; }
+  .meta td { border: 0; padding: 3px 0; font-size: 10pt; } .meta td:first-child { color: var(--muted); width: 120px; }
+  .phase { border-left: 4px solid var(--accent); padding: 4px 12px; margin: 10px 0; break-inside: avoid; }
+  .phase h3 { margin: 0 0 3px; }
+  .when { font-size: 8.8pt; color: var(--muted); font-weight: 600; }
+  .toc li { margin: 3px 0; }
+  .footer-note { font-size: 8.5pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div>
+    <div class="logo">SI</div>
+    <h1>SI — Super Intelligent</h1>
+    <div class="sub">Startup Roadmap: from working platform to public launch and growth</div>
+    <div class="band"></div>
+    <table class="meta">
+      <tr><td>Document</td><td>Master project roadmap (version 1.0)</td></tr>
+      <tr><td>Date</td><td>5 December 2026</td></tr>
+      <tr><td>Scope</td><td>38 work areas: the founder's 21 requirements plus 17 additional startup requirements</td></tr>
+      <tr><td>Horizon</td><td>December 2026 to December 2027, in 5 stages</td></tr>
+      <tr><td>Prepared for</td><td>SI founder</td></tr>
+    </table>
+  </div>
+  <div class="box key">
+    <b>How to use this document.</b> Each work area has a status, the next concrete actions, an owner and a target stage.
+    We follow the stages in order. Within a stage we finish each area (research, decide, build, test) before moving on,
+    and update this roadmap as items are completed.
+  </div>
+</div>
+
+<!-- ============ CONTENTS ============ -->
+<section>
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li>Executive summary</li>
+    <li>Where SI stands today</li>
+    <li>The five stages at a glance (timeline)</li>
+    <li>Part A — Product &amp; engineering (areas 1–8, 10, 12, 17, 18)</li>
+    <li>Part B — AI models, knowledge &amp; capabilities (areas 9, 14, 15, 16)</li>
+    <li>Part C — Business: pricing, limits, payments, brand, history (areas 11, 13, 19, 20, 21)</li>
+    <li>Part D — Additional requirements for a successful AI startup (areas 22–38)</li>
+    <li>Stage-by-stage action plan</li>
+    <li>Budget overview</li>
+    <li>Key risks and how we handle them</li>
+    <li>Success metrics (KPIs)</li>
+  </ol>
+
+  <section class="flow">
+    <h2>1. Executive summary</h2>
+    <p><b>Vision.</b> SI is a global, multilingual AI assistant that helps anyone solve problems and complete tasks in every field: writing, learning, coding, business, research, images and voice. It starts with a strong focus on Central Asian languages (Uzbek, Russian, Tajik) and pricing that people in the region can afford.</p>
+    <p><b>Position.</b> The SI platform is <b>already built and tested</b> as a full product on the founder's computer: chat, accounts, plans and limits, payments, files, web search, images, teams, a developer API and an installable app. The main remaining work is <b>business and launch work</b> (company, keys, hosting, payments, brand, marketing) and <b>the next level of AI capability</b> (better models, knowledge, voice, industry assistants).</p>
+    <p><b>Strategy, stated plainly.</b> Companies like OpenAI spend billions of dollars training their own frontier models. SI will win the way most successful AI startups do: by combining the best available models, adding its own knowledge, tools and language strengths, and building an excellent, affordable product. It will train and fine-tune its own models in later stages, once revenue and data justify it.</p>
+    <div class="grid2">
+      <div class="kpi"><span class="muted">Areas already done or partly done</span><b>28 of 38</b></div>
+      <div class="kpi"><span class="muted">Target public launch</span><b>February 2027</b></div>
+      <div class="kpi"><span class="muted">Measured capacity (1 server)</span><b>~200 chats at once</b></div>
+      <div class="kpi"><span class="muted">Automated feature test</span><b>28/28 passing</b></div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ STATUS TODAY ============ -->
+<section>
+  <h2>2. Where SI stands today (December 2026)</h2>
+  <p class="muted">Status legend: <span class="pill done">DONE</span> built and tested · <span class="pill part">PARTLY</span> foundation built, more to do · <span class="pill todo">TO DO</span> not started</p>
+  <table>
+    <tr><th style="width:34%">Built and tested</th><th>What it includes</th></tr>
+    <tr><td>Chat platform</td><td>Streaming answers, Fast / Deep Think modes, history, search, 10 interface languages, right-to-left support, dark/light theme, mobile layout</td></tr>
+    <tr><td>Accounts &amp; security</td><td>Email and Google sign-in, password reset, email verification, secure sessions, brute-force protection, account deletion</td></tr>
+    <tr><td>Plans, limits, admin</td><td>Guest / Free / Plus / Team / Pro with daily limits, cost tracking per message, admin dashboard with revenue and costs</td></tr>
+    <tr><td>Payments</td><td>Lemon Squeezy subscriptions (monthly and yearly), team seats, billing portal, webhooks (tested with simulated payments)</td></tr>
+    <tr><td>Capabilities</td><td>Chat with PDF, Word and text files · 7 specialist assistants · personalization · read aloud · web search with sources · photo understanding · image creation</td></tr>
+    <tr><td>Platform</td><td>Installable app (PWA), OpenAI-compatible developer API, team workspaces, legal pages, Docker image, automatic housekeeping</td></tr>
+    <tr><td>Quality</td><td>28-check smoke test, load test, dependency audit with 0 vulnerabilities, security headers</td></tr>
+  </table>
+  <div class="box note"><b>Not yet live.</b> SI currently runs only on the founder's computer. Payments, image features, web search and email have been tested with simulated services but not yet with the real ones, because they need the founder's accounts and keys. Stage 1 fixes this.</div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section>
+  <h2>3. The five stages at a glance</h2>
+  <div class="phase"><h3>Stage 0 — Build the platform</h3><div class="when">November – December 2026 · COMPLETED</div>
+    <p>The full product was built in 13 phases and tested. Foundation for everything that follows.</p></div>
+  <div class="phase"><h3>Stage 1 — Company &amp; launch preparation</h3><div class="when">December 2026 – January 2027 · ~6 weeks</div>
+    <p>Register the company, real service keys, logo and brand, legal review, hosting and domain, live payments, closed beta with 20–50 testers.</p></div>
+  <div class="phase"><h3>Stage 2 — Public launch (beta)</h3><div class="when">February – March 2027</div>
+    <p>Public launch in Uzbekistan and Central Asia, then globally. Feedback system, customer support, analytics, local payment methods (Uzcard / Humo), full voice conversation mode, iOS and Android store apps.</p></div>
+  <div class="phase"><h3>Stage 3 — Growth &amp; capabilities</h3><div class="when">April – June 2027</div>
+    <p>Industry assistant library, long-term memory, multi-model routing, knowledge base (RAG), AI quality evaluation, agents and tools, marketing at scale, desktop apps.</p></div>
+  <div class="phase"><h3>Stage 4 — Own AI &amp; scale</h3><div class="when">July – December 2027</div>
+    <p>Fine-tuned SI models (starting with Uzbek and regional languages), enterprise plan, security certification, fundraising, hiring, multi-region infrastructure.</p></div>
+  <table>
+    <tr><th>Stage</th><th>Dec</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul–Sep</th><th>Oct–Dec</th></tr>
+    <tr><td>0 Build</td><td style="background:#16a34a"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>1 Prepare</td><td style="background:#6d4aff"></td><td style="background:#6d4aff"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>2 Launch</td><td></td><td></td><td style="background:#8b5cf6"></td><td style="background:#8b5cf6"></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>3 Grow</td><td></td><td></td><td></td><td></td><td style="background:#22d3ee"></td><td style="background:#22d3ee"></td><td style="background:#22d3ee"></td><td></td><td></td></tr>
+    <tr><td>4 Own AI</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td style="background:#0ea5e9"></td><td style="background:#0ea5e9"></td></tr>
+  </table>
+  <p class="footer-note">Dates are targets for a founder working with AI-assisted engineering. They move if company registration, payment approval or app-store review take longer.</p>
+</section>
+
+<!-- ============ PART A ============ -->
+<section>
+  <h2>4. Part A — Product &amp; engineering</h2>
+
+  <div class="area"><h4><span><span class="num">1</span> Architecture</span><span class="pill done">DONE</span></h4>
+    <div class="row"><span>Today</span><span>One Next.js + TypeScript codebase (web app and backend), PostgreSQL, provider adapters for AI / payments / search / images, stateless servers so more can be added.</span></div>
+    <div class="row"><span>Next</span><span>Write architecture decision records; split heavy work (image generation, file processing) into a background job queue in Stage 3; multi-region in Stage 4.</span></div>
+    <div class="row"><span>Owner · When</span><span>Engineering · Stages 3–4</span></div></div>
+
+  <div class="area"><h4><span><span class="num">2</span> System design</span><span class="pill done">DONE</span></h4>
+    <div class="row"><span>Today</span><span>Documented message flow: browser → validation → identity → limits → database → AI provider → streamed answer → cost recording. Documented in docs/ARCHITECTURE.md.</span></div>
+    <div class="row"><span>Next</span><span>System diagrams for investors and new engineers; failover design (second AI provider when the first is down).</span></div>
+    <div class="row"><span>Owner · When</span><span>Engineering · Stage 2</span></div></div>
+
+  <div class="area"><h4><span><span class="num">3</span> Database</span><span class="pill done">DONE</span></h4>
+    <div class="row"><span>Today</span><span>14 tables (users, chats, messages, files, images, usage, subscriptions, teams, API keys…), versioned migrations, automatic cleanup.</span></div>
+    <div class="row"><span>Next</span><span>Move to managed PostgreSQL (Neon) with daily backups and point-in-time restore; move images to object storage (Cloudflare R2 / S3) when storage grows; read replicas at scale.</span></div>
+    <div class="row"><span>Owner · When</span><span>Founder + Engineering · Stage 1 (Neon), Stage 3 (storage)</span></div></div>
+
+  <div class="area"><h4><span><span class="num">4</span> Frontend</span><span class="pill done">DONE</span></h4>
+    <div class="row"><span>Today</span><span>Chat, settings, pricing, team, admin, legal, developer docs and join pages; 10 languages; accessible modals and keyboard shortcuts.</span></div>
+    <div class="row"><span>Next</span><span>Landing / marketing website, onboarding tour for new users, conversation sharing links, mobile polish from beta feedback.</span></div>
+    <div class="row"><span>Owner · When</span><span>Engineering · Stages 1–2</span></div></div>
+
+  <div class="area"><h4><span><span class="num">5</span> Backend</span><span class="pill done">DONE</span></h4>
+    <div class="row"><span>Today</span><span>About 35 API routes: chat streaming, files, images, search, accounts, billing, teams, admin, public API, webhooks, health check.</span></div>
+    <div class="row"><span>Next</span><span>Feedback endpoints (thumbs up/down), conversation sharing, data export, moderation pipeline (area 23).</span></div>
+    <div class="row"><span>Owner · When</span><span>Engineering · Stage 2</span></div></div>
+
+  <div class="area"><h4><span><span class="num">6</span> Background processes &amp; services</span><span class="pill part">PARTLY</span></h4>
+    <div class="row"><span>Today</span><span>Automatic housekeeping every 6 hours (expired sessions, unused uploads, inactive guests), payment webhooks, error reporting.</span></div>
+    <div class="row"><span>Next</span><span>Job queue for long tasks (image generation, large documents, scheduled reports), email notifications (welcome, receipts, usage warnings), nightly analytics roll-ups, backup verification.</span></div>
+    <div class="row"><span>Owner · When</span><span>Engineering · Stages 2–3</span></div></div>
+
+  <div class="area"><h4><span><span class="num">7</span> Visual design &amp; UI/UX</span><span class="pill part">PARTLY</span></h4>
+    <div class="row"><span>Today</span><span>Clean, modern interface with consistent colors, dark/light themes, responsive layout.</span></div>
+    <div class="row"><span>Next</span><span>Professional design system tied to the new brand (area 21); usability testing with 10 real users; accessibility audit (screen readers, contrast) to the WCAG 2.1 AA standard.</span></div>
+    <div class="row"><span>Owner · When</span><span>Designer + Engineering · Stages 1–2</span></div></div>
+
+  <div class="area"><h4><span><span class="num">8</span> Platform functionality</span><span class="pill done">DONE</span></h4>
+    <div class="row"><span>Today</span><span>Complete user journey: guest → sign-up → chat, files, images, search → limits → upgrade → payment → teams → API.</span></div>
+    <div class="row"><span>Next</span><span>Product requirements document for every new feature; features from Part B; user-requested features from the beta.</span></div>
+    <div class="row"><span>Owner · When</span><span>Founder + Engineering · ongoing</span></div></div>
+
+  <div class="area"><h4><span><span class="num">10</span> Scalability &amp; concurrent users</span><span class="pill part">PARTLY</span></h4>
+    <div class="row"><span>Today</span><span>Load-tested: 200 simultaneous chats with 100% success and 500 with 99% on a single home PC. That is roughly 2,000–4,000 people online per server. Shared rate limits (Redis) are ready.</span></div>
+    <div class="row"><span>Next</span><span>Repeat the load test on the real hosting; auto-scaling rules (add servers above 70% load); a second AI provider for failover; a CDN for static files; capacity plan per 10× growth.</span></div>
+    <div class="row"><span>Owner · When</span><span>Engineering · Stages 1–3</span></div></div>
+
+  <div class="area"><h4><span><span class="num">12</span> API infrastructure</span><span class="pill done">DONE</span></h4>
+    <div class="row"><span>Today</span><span>OpenAI-compatible API (si-fast, si-think, streaming), hashed keys, rate limits, public documentation, tested with OpenAI's official SDK.</span></div>
+    <div class="row"><span>Next</span><span>Separate API pricing (pay-as-you-go per million tokens), usage dashboard for developers, image and search endpoints, SDK examples, status page.</span></div>
+    <div class="row"><span>Owner · When</span><span>Engineering · Stage 3</span></div></div>
+
+  <div class="area"><h4><span><span class="num">17</span> Voice interaction</span><span class="pill part">PARTLY</span></h4>
+    <div class="row"><span>Today</span><span>Speak-to-type using the browser's speech recognition; "Read aloud" for answers using the device voice.</span></div>
+    <div class="row"><span>Next</span><span>Full <b>voice conversation mode</b>: high-quality speech-to-text (a Whisper-class model, including Uzbek), natural text-to-speech voices, hands-free turn-taking, interruptions, and voice in the mobile apps. Compare providers on Uzbek/Russian quality, speed and cost before choosing.</span></div>
+    <div class="row"><span>Owner · When</span><span>Engineering · Stage 2</span></div></div>
+
+  <div class="area"><h4><span><span class="num">18</span> Cross-platform availability</span><span class="pill part">PARTLY</span></h4>
+    <div class="row"><span>Today</span><span>Works in every modern browser; installable as an app on Android, Windows, macOS, Linux and ChromeOS, and via "Add to Home Screen" on iPhone.</span></div>
+    <div class="row"><span>Next</span><span>Store apps for <b>iOS (App Store)</b> and <b>Android (Google Play)</b>, built by wrapping the web app (e.g. Capacitor) and adding native voice, notifications and share-sheet. Desktop apps for Windows / macOS / Linux (e.g. Tauri). Requires Apple Developer ($99/year) and Google Play ($25 one-time) accounts.</span></div>
+    <div class="row"><span>Owner · When</span><span>Founder (accounts) + Engineering · Stages 2–3</span></div></div>
+</section>
+
+<!-- ============ PART B ============ -->
+<section>
+  <h2>5. Part B — AI models, knowledge &amp; capabilities</h2>
+
+  <div class="box note"><b>A realistic note on AI models.</b> Training a ChatGPT-class model from scratch costs hundreds of millions of dollars in computing, large research teams and enormous licensed datasets. No early-stage startup does this. The proven path is <b>layered</b>: use the best existing models now, add SI's own knowledge and tools, then fine-tune open models for SI's strengths as revenue grows.</div>
+
+  <div class="area"><h4><span><span class="num">9</span> AI models, data, training &amp; accuracy</span><span class="pill part">PARTLY</span></h4>
+    <div class="row"><span>Today</span><span>DeepSeek models for chat and reasoning, Google Gemini for vision and images, Tavily for live web search, per-message cost tracking.</span></div>
+    <div class="row"><span>Layer 1</span><span><b>Model routing</b> (Stage 3): send each request to the best model for the job (fast, reasoning, coding, vision), with a fallback provider when one is down.</span></div>
+    <div class="row"><span>Layer 2</span><span><b>Knowledge (RAG)</b> (Stage 3): SI's own searchable knowledge base, starting with local laws, education curricula, government services and business information for Central Asia. Answers cite sources.</span></div>
+    <div class="row"><span>Layer 3</span><span><b>Quality system</b> (Stage 2–3): thumbs up/down feedback, a test set of 500+ questions in Uzbek, Russian and English, automatic accuracy scoring before every model change, and "I'm not sure" answers instead of guesses.</span></div>
+    <div class="row"><span>Layer 4</span><span><b>Fine-tuning</b> (Stage 4): adapt an open-weight model (for example from the Qwen, Llama or DeepSeek families) with LoRA on licensed, consented data to make SI the best assistant for Uzbek and regional languages. Estimated cost is in the thousands of dollars per training round, not millions.</span></div>
+    <div class="row"><span>Data rules</span><span>Never train on users' chats without clear opt-in consent; use only licensed or public-domain data; document every dataset.</span></div></div>
+
+  <div class="area"><h4><span><span class="num">14</span> Comprehensive AI capabilities</span><span class="pill part">PARTLY</span></h4>
+    <div class="row"><span>Today</span><span>Chat and reasoning, files and documents, web search, image understanding and creation, translation, coding, personalization.</span></div>
+    <div class="row"><span>Next</span><span>Capability map comparing SI with ChatGPT, Gemini, Claude, Grok and Perplexity; then fill the gaps by priority: code execution (data analysis, charts), spreadsheet analysis, long-term memory, scheduled tasks, document creation (Word, PDF, slides), deep research reports.</span></div>
+    <div class="row"><span>Owner · When</span><span>Founder + Engineering · Stage 3</span></div></div>
+
+  <div class="area"><h4><span><span class="num">15</span> Advanced AI features</span><span class="pill todo">TO DO</span></h4>
+    <div class="row"><span>Plan</span><span><b>Agents and tools</b>: SI completes multi-step tasks (research → analyze → write a report) using tools such as search, a calculator, code, files and calendars. <b>Deep research mode</b>: many sources, a structured report with citations. <b>Projects</b>: shared files and instructions across chats. <b>Connectors</b>: Google Drive, email, Telegram. Each feature is shipped only after it passes the quality system (area 9).</span></div>
+    <div class="row"><span>Owner · When</span><span>Engineering · Stages 3–4</span></div></div>
+
+  <div class="area"><h4><span><span class="num">16</span> AI for every industry</span><span class="pill part">PARTLY</span></h4>
+    <div class="row"><span>Today</span><span>7 specialist assistants: Tutor, Coder, Writer, Translator, Business, Career, General.</span></div>
+    <div class="row"><span>Next</span><span>An <b>industry assistant library</b> (30+ assistants): Education, Law (with a "not legal advice" safeguard), Health information (with safety rules and doctor referral), Accounting and tax, Marketing, Agriculture, Construction, Real estate, Tourism, Government services, Customer support, HR, Logistics, Software, Design and more. Each assistant gets expert instructions, relevant knowledge (RAG), tools, test questions, and review by a professional in that field.</span></div>
+    <div class="row"><span>Owner · When</span><span>Founder + domain experts + Engineering · Stages 3–4</span></div></div>
+</section>
+
+<!-- ============ PART C ============ -->
+<section>
+  <h2>6. Part C — Business, pricing &amp; brand</h2>
+
+  <div class="area"><h4><span><span class="num">13</span> Pricing &amp; subscription plans</span><span class="pill done">DONE</span></h4>
+    <div class="row"><span>Today</span><span>Free $0 · Plus $8/month ($80/year) · Pro $20/month ($200/year) · Team $15 per seat/month. Plus costs less than the competitors' $20 plans, and real cost per message measured about $0.0001.</span></div>
+    <div class="row"><span>Next</span><span><b>Regional pricing</b> (lower prices in local currency for Central Asia); student discount; annual-plan promotion; review prices with real usage data after 60 days.</span></div>
+    <div class="row"><span>Owner · When</span><span>Founder · Stage 2</span></div></div>
+
+  <div class="area"><h4><span><span class="num">19</span> Free and paid usage limits</span><span class="pill done">DONE</span></h4>
+    <table>
+      <tr><th>Daily limit</th><th>Guest</th><th>Free</th><th>Plus</th><th>Team</th><th>Pro</th></tr>
+      <tr><td>Fast messages</td><td>15</td><td>40</td><td>400</td><td>1,000</td><td>2,000</td></tr>
+      <tr><td>Deep Think</td><td>3</td><td>8</td><td>60</td><td>150</td><td>300</td></tr>
+      <tr><td>Photo analysis</td><td>3</td><td>10</td><td>100</td><td>200</td><td>300</td></tr>
+      <tr><td>Images created</td><td>0</td><td>3</td><td>30</td><td>50</td><td>100</td></tr>
+      <tr><td>Web searches</td><td>3</td><td>10</td><td>100</td><td>200</td><td>300</td></tr>
+    </table>
+    <div class="row"><span>Next</span><span>Measure real usage in the beta; adjust so that 95% of Free users rarely hit limits, while paid plans stay clearly better. Add a "rolling 5-hour window" option if users prefer it to daily resets.</span></div></div>
+
+  <div class="area"><h4><span><span class="num">20</span> Payment methods &amp; cards</span><span class="pill part">PARTLY</span></h4>
+    <div class="row"><span>Today</span><span>Lemon Squeezy (merchant of record) integrated: it accepts major international cards (Visa, Mastercard, American Express) plus PayPal, Apple Pay and Google Pay in 100+ countries, and handles sales tax/VAT.</span></div>
+    <div class="row"><span>Research</span><span>Leading AI platforms mostly accept international cards and wallets through providers like Stripe. Many people in Central Asia pay with local cards (Uzcard, Humo) that international providers don't accept, so SI needs both.</span></div>
+    <div class="row"><span>Next</span><span>(1) Open the Lemon Squeezy store and pass its review. (2) Add a <b>local payment provider</b> for Uzcard/Humo (for example Payme or Click), which requires a registered company in Uzbekistan. (3) Confirm each provider's fees and payout rules in writing before integration.</span></div>
+    <div class="row"><span>Owner · When</span><span>Founder (contracts) + Engineering · Stages 1–2</span></div></div>
+
+  <div class="area"><h4><span><span class="num">21</span> Logo &amp; branding</span><span class="pill todo">TO DO</span></h4>
+    <div class="row"><span>Today</span><span>Placeholder logo (gradient square with "SI") and colors (purple → cyan).</span></div>
+    <div class="row"><span>Next</span><span>Brand brief (personality, audience, values) → name and trademark check for "SI" in target countries → professional logo by a designer (3 concepts, 2 revision rounds) → brand guide (colors, fonts, icon, app-store assets, social media templates) → apply across the app.</span></div>
+    <div class="row"><span>Owner · When</span><span>Founder + designer · Stage 1</span></div></div>
+
+  <div class="area"><h4><span><span class="num">11</span> Company &amp; platform history</span><span class="pill part">PARTLY</span></h4>
+    <div class="row"><span>Today</span><span>Development history recorded in the project: prototype (November 2026) → 13 build phases → tested platform (December 2026).</span></div>
+    <div class="row"><span>Next</span><span>Write the official "About SI" story: founder, founding date, mission, why SI was built, and milestones. Keep a public changelog from launch onwards. Only true, verifiable facts. The story is written by the founder, not invented.</span></div>
+    <div class="row"><span>Owner · When</span><span>Founder · Stage 1</span></div></div>
+</section>
+
+<!-- ============ PART D ============ -->
+<section>
+  <h2>7. Part D — Additional requirements for a successful AI startup</h2>
+  <p class="muted">These areas were not on the original list, but every successful AI startup needs them. Several are legal requirements.</p>
+  <table>
+    <tr><th style="width:4%">#</th><th style="width:22%">Area</th><th>Why it matters and what we do</th><th style="width:10%">Status</th><th style="width:10%">Stage</th></tr>
+    <tr><td class="num">22</td><td>Company formation &amp; legal</td><td>Register a company (needed for payments, contracts, app stores, local payment providers); business bank account; founder agreement; trademark for the name and logo; contracts with providers.</td><td><span class="pill todo">TO DO</span></td><td>1</td></tr>
+    <tr><td class="num">23</td><td>Trust, safety &amp; content moderation</td><td>Usage policy; automatic checks for harmful requests (violence, abuse, illegal content, self-harm with help resources); reporting button; human review process; protection of minors.</td><td><span class="pill todo">TO DO</span></td><td>2</td></tr>
+    <tr><td class="num">24</td><td>Privacy &amp; data protection</td><td>Privacy policy (done); data export for users; GDPR rules for European users; local data laws (including Uzbekistan's personal-data law); data-processing agreements with providers.</td><td><span class="pill part">PARTLY</span></td><td>1–2</td></tr>
+    <tr><td class="num">25</td><td>Security program</td><td>Secure sessions and audits (done); two-factor login; secret management; regular dependency updates; external penetration test before scaling; security certification (SOC 2) for enterprise customers.</td><td><span class="pill part">PARTLY</span></td><td>2–4</td></tr>
+    <tr><td class="num">26</td><td>Quality assurance &amp; CI/CD</td><td>Smoke and load tests (done); automatic tests and deployment on every change via GitHub; staging environment for testing before production.</td><td><span class="pill part">PARTLY</span></td><td>1–2</td></tr>
+    <tr><td class="num">27</td><td>Monitoring &amp; incident response</td><td>Health check and error logs (done); uptime alerts; public status page; incident plan (who does what when SI is down); cost alerts when AI spending jumps.</td><td><span class="pill part">PARTLY</span></td><td>1–2</td></tr>
+    <tr><td class="num">28</td><td>Backups &amp; disaster recovery</td><td>Daily database backups with tested restore; written recovery plan; second AI provider so one outage doesn't stop SI.</td><td><span class="pill todo">TO DO</span></td><td>1–3</td></tr>
+    <tr><td class="num">29</td><td>Localization &amp; accessibility</td><td>10 interface languages (done); add Tajik, Kazakh and Kyrgyz; professional review of translations; accessibility audit.</td><td><span class="pill part">PARTLY</span></td><td>2–3</td></tr>
+    <tr><td class="num">30</td><td>Customer support</td><td>Help center with FAQs; support email and in-app contact; Telegram support channel; response-time targets; refund handling.</td><td><span class="pill todo">TO DO</span></td><td>1–2</td></tr>
+    <tr><td class="num">31</td><td>Product analytics</td><td>Privacy-friendly analytics: sign-ups, activation, retention, conversion to paid, feature usage, churn reasons. The admin dashboard already covers costs and revenue.</td><td><span class="pill part">PARTLY</span></td><td>2</td></tr>
+    <tr><td class="num">32</td><td>Marketing &amp; go-to-market</td><td>Landing page, SEO, launch plan (Telegram, Instagram, YouTube, universities), referral program, partnerships with schools and businesses, press, Product Hunt launch for the global audience.</td><td><span class="pill todo">TO DO</span></td><td>1–3</td></tr>
+    <tr><td class="num">33</td><td>Finance &amp; unit economics</td><td>Monthly budget; cost per user vs revenue per user (cost tracking is built); break-even point; financial model for 12–24 months.</td><td><span class="pill part">PARTLY</span></td><td>1</td></tr>
+    <tr><td class="num">34</td><td>Fundraising</td><td>Pitch deck, demo, metrics; grants and accelerators (including local IT Park programs and global accelerators); angel and seed investors once traction exists.</td><td><span class="pill todo">TO DO</span></td><td>3–4</td></tr>
+    <tr><td class="num">35</td><td>Team &amp; hiring</td><td>Founder now; first hires as revenue allows: full-stack engineer, designer, community and support lead, then an ML engineer for Stage 4.</td><td><span class="pill todo">TO DO</span></td><td>3–4</td></tr>
+    <tr><td class="num">36</td><td>Fraud &amp; abuse prevention</td><td>Rate limits and daily limits (done); detect fake mass sign-ups, stolen-card payments and API-key abuse; email verification required for higher limits.</td><td><span class="pill part">PARTLY</span></td><td>2</td></tr>
+    <tr><td class="num">37</td><td>Integrations &amp; ecosystem</td><td>SI Telegram bot (very popular in the region), browser extension, Google Drive/Docs connectors, partner integrations through the API.</td><td><span class="pill todo">TO DO</span></td><td>3</td></tr>
+    <tr><td class="num">38</td><td>Documentation &amp; community</td><td>Technical docs (done); user guides and video tutorials; public roadmap; community channel for feedback and early supporters.</td><td><span class="pill part">PARTLY</span></td><td>2–3</td></tr>
+  </table>
+</section>
+
+<!-- ============ ACTION PLAN ============ -->
+<section>
+  <h2>8. Stage-by-stage action plan</h2>
+
+  <h3>Stage 1 — Company &amp; launch preparation (December 2026 – January 2027)</h3>
+  <table>
+    <tr><th style="width:9%; white-space:nowrap">Week</th><th>Actions</th><th style="width:16%">Areas</th></tr>
+    <tr><td>1</td><td>Real Gemini and Tavily keys; delete stray keys; founder details on legal pages; install Git and move the code to a private GitHub repository</td><td>9, 22, 26</td></tr>
+    <tr><td>1–2</td><td>Start company registration; open a business bank account; trademark search for "SI"</td><td>22</td></tr>
+    <tr><td>2</td><td>Brand brief and hire a logo designer; write the "About SI" story</td><td>21, 11</td></tr>
+    <tr><td>2–3</td><td>Deploy: Neon database, Railway hosting, domain, Resend email, uptime monitoring, backups; run the smoke test on the live site</td><td>3, 10, 27, 28</td></tr>
+    <tr><td>3–4</td><td>Lemon Squeezy store, products and webhook; test purchases; submit for review; lawyer reviews the legal pages</td><td>20, 24</td></tr>
+    <tr><td>4–5</td><td>Apply the new logo and brand; landing page; help center and support email</td><td>7, 21, 30, 32</td></tr>
+    <tr><td>5–6</td><td>Closed beta with 20–50 testers; fix issues; finalize limits and prices</td><td>13, 19, 26</td></tr>
+  </table>
+
+  <h3>Stage 2 — Public launch (February – March 2027)</h3>
+  <ul>
+    <li>Public launch: Uzbekistan and Central Asia first (Telegram, Instagram, universities), then global (Product Hunt)</li>
+    <li>Feedback buttons, quality test set, analytics and KPIs dashboard (areas 9, 31)</li>
+    <li>Content moderation and usage policy (23); two-factor login (25); fraud checks (36)</li>
+    <li>Local payments with Uzcard/Humo (20); regional pricing (13)</li>
+    <li>Full voice conversation mode (17); iOS and Android store apps (18)</li>
+    <li>Automatic tests and deployment, staging environment (26); status page and incident plan (27)</li>
+  </ul>
+
+  <h3>Stage 3 — Growth &amp; capabilities (April – June 2027)</h3>
+  <ul>
+    <li>Model routing with failover; knowledge base (RAG) for Central Asia (9)</li>
+    <li>Industry assistant library, 30+ assistants (16); code execution, document creation, long-term memory, deep research (14, 15)</li>
+    <li>Job queue and object storage (1, 3, 6); desktop apps (18); Telegram bot (37)</li>
+    <li>API pay-as-you-go pricing and developer dashboard (12); referral program and partnerships (32)</li>
+  </ul>
+
+  <h3>Stage 4 — Own AI &amp; scale (July – December 2027)</h3>
+  <ul>
+    <li>First fine-tuned SI model for Uzbek and regional languages, released only after it beats the base model on the test set (9)</li>
+    <li>Agents with tools and connectors (15); enterprise plan with admin controls and a service-level agreement</li>
+    <li>Security certification, penetration test (25); multi-region infrastructure (10)</li>
+    <li>Fundraising round and first hires (34, 35)</li>
+  </ul>
+</section>
+
+<!-- ============ BUDGET / RISKS / KPIs ============ -->
+<section>
+  <h2>9. Budget overview (estimates)</h2>
+  <table>
+    <tr><th>Item</th><th>Monthly (launch)</th><th>Notes</th></tr>
+    <tr><td>Hosting (Railway) + database (Neon)</td><td>$10–50</td><td>Grows with users; free tiers at the start</td></tr>
+    <tr><td>AI usage (DeepSeek, Gemini, Tavily)</td><td>$20–300</td><td>About $0.0001 per chat message measured; images about $0.04 each</td></tr>
+    <tr><td>Email (Resend), monitoring</td><td>$0–20</td><td>Free tiers cover early stage</td></tr>
+    <tr><td>Domain</td><td>~$1</td><td>About $10–15 per year</td></tr>
+    <tr><td>Payment fees</td><td>~5% + per-transaction fee</td><td>Charged by the merchant of record; confirm the current rates</td></tr>
+    <tr><td colspan="3"><b>One-time:</b> company registration (varies by country) · logo and brand ($200–1,500) · lawyer review ($200–1,000) · Apple Developer $99/year · Google Play $25</td></tr>
+  </table>
+  <p class="footer-note">All amounts are estimates for planning. Check current prices with each provider before committing.</p>
+
+  <section>
+    <h2>10. Key risks</h2>
+    <table>
+      <tr><th>Risk</th><th>Impact</th><th>How we handle it</th></tr>
+      <tr><td>AI provider outage or price rise</td><td>High</td><td>Model routing with a second provider; cost alerts; prices reviewed quarterly</td></tr>
+      <tr><td>Payment provider won't approve, or local cards unsupported</td><td>High</td><td>Register the company early; keep a backup provider; add a local provider for Uzcard/Humo</td></tr>
+      <tr><td>Strong global competitors</td><td>High</td><td>Focus on regional languages, local knowledge, affordable prices and Telegram reach</td></tr>
+      <tr><td>Harmful or wrong AI answers</td><td>Medium</td><td>Moderation, quality test set, clear disclaimers, expert-reviewed industry assistants</td></tr>
+      <tr><td>Data or security incident</td><td>High</td><td>Security program, backups, incident plan, minimal data collection</td></tr>
+      <tr><td>Running out of money</td><td>High</td><td>Low fixed costs, profitable paid plans, limits on free usage, grants and investors at the right time</td></tr>
+    </table>
+  </section>
+
+  <section class="flow">
+    <h2>11. Success metrics (KPIs)</h2>
+    <p class="footer-note">Ambitious but realistic starting targets, to be revised with real data after the beta.</p>
+    <table>
+      <tr><th>Metric</th><th>3 months after launch</th><th>12 months after launch</th></tr>
+      <tr><td>Registered users</td><td>5,000</td><td>100,000</td></tr>
+      <tr><td>Weekly active users</td><td>1,500</td><td>30,000</td></tr>
+      <tr><td>Paying subscribers</td><td>100</td><td>3,000</td></tr>
+      <tr><td>Monthly recurring revenue</td><td>$1,000</td><td>$30,000</td></tr>
+      <tr><td>AI cost as a share of revenue</td><td>below 30%</td><td>below 20%</td></tr>
+      <tr><td>Answers rated helpful</td><td>above 85%</td><td>above 90%</td></tr>
+      <tr><td>Uptime</td><td>99.5%</td><td>99.9%</td></tr>
+    </table>
+  </section>
+</section>
+
+</body>
+</html>
