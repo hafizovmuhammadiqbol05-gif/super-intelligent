@@ -17,3 +17,6 @@ next-env.d.ts
 
 # Local tool settings
 .claude/
+
+# Values to paste into the hosting dashboard (contains secrets)
+deploy-values.txt
