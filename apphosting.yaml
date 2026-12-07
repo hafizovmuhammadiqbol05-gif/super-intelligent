@@ -1,0 +1,17 @@
+# Firebase App Hosting settings for SI.
+# Secret values (DeepSeek key, database address, session secret) are NOT stored here —
+# add them in the Firebase console: App Hosting → your backend → Settings → Environment.
+runConfig:
+  minInstances: 0      # scale to zero when nobody uses SI (cheapest)
+  maxInstances: 3      # cost safety cap; raise it when traffic grows
+  concurrency: 80      # requests handled at once per server
+  cpu: 1
+  memoryMiB: 1024
+
+env:
+  - variable: RATE_LIMIT_PER_MIN
+    value: "20"
+    availability: [RUNTIME]
+  - variable: NEXT_TELEMETRY_DISABLED
+    value: "1"
+    availability: [BUILD, RUNTIME]
