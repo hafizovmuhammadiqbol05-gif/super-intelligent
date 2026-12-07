@@ -12,5 +12,7 @@ export async function GET() {
     user: u ? toPublic(u) : null,
     isAdmin: isAdmin(u),
     googleEnabled: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
+    // Features switch on automatically once their key is in .env; until then the app hides them.
+    features: { images: Boolean(env.GEMINI_API_KEY), webSearch: Boolean(env.TAVILY_API_KEY) },
   });
 }

@@ -15,7 +15,8 @@ export type Billing = {
 };
 
 /** Plan comparison with monthly/yearly switch and secure checkout. */
-export function PricingModal({ currentPlan, t, lang, onClose, onSignUp, onTeam }: {
+export function PricingModal({ currentPlan, t, lang, onClose, onSignUp, onTeam, features = { images: true, webSearch: true } }: {
+  features?: { images: boolean; webSearch: boolean };
   currentPlan: string; t: (k: string) => string; lang: string; onClose: () => void; onSignUp: () => void; onTeam?: () => void;
 }) {
   const [interval, setInterval] = useState<Interval>("month");
@@ -80,9 +81,9 @@ export function PricingModal({ currentPlan, t, lang, onClose, onSignUp, onTeam }
                 <li>{fmt(t("featThink"), { n: num(p.thinkPerDay) })}</li>
                 <li>{fmt(t("featMemory"), { n: num(p.maxHistory) })}</li>
                 <li>{fmt(t("featLong"), { n: num(p.maxInputChars) })}</li>
-                <li>{fmt(t("featSearch"), { n: num(p.searchPerDay) })}</li>
-                <li>{fmt(t("featVision"), { n: num(p.visionPerDay) })}</li>
-                <li>{p.imagesPerDay ? fmt(t("featImages"), { n: num(p.imagesPerDay) }) : t("featNoImages")}</li>
+                {features.webSearch && <li>{fmt(t("featSearch"), { n: num(p.searchPerDay) })}</li>}
+                {features.images && <li>{fmt(t("featVision"), { n: num(p.visionPerDay) })}</li>}
+                {features.images && <li>{p.imagesPerDay ? fmt(t("featImages"), { n: num(p.imagesPerDay) }) : t("featNoImages")}</li>}
               </ul>
               {!paid ? (
                 currentPlan === "guest"
@@ -106,7 +107,7 @@ export function PricingModal({ currentPlan, t, lang, onClose, onSignUp, onTeam }
       <div className="team-banner">
         <div>
           <strong>👥 {t("plan_team")}</strong> · {money(interval === "year" ? PLANS.team.priceYearlyUsd / 12 : PLANS.team.priceUsd)}{t("perSeat")}
-          <div className="muted">{t("planTeamDesc")}: {fmt(t("featFast"), { n: num(PLANS.team.fastPerDay) })}, {fmt(t("featThink"), { n: num(PLANS.team.thinkPerDay) })}, {fmt(t("featImages"), { n: num(PLANS.team.imagesPerDay) })}</div>
+          <div className="muted">{t("planTeamDesc")}: {fmt(t("featFast"), { n: num(PLANS.team.fastPerDay) })}, {fmt(t("featThink"), { n: num(PLANS.team.thinkPerDay) })}{features.images && <>, {fmt(t("featImages"), { n: num(PLANS.team.imagesPerDay) })}</>}</div>
         </div>
         {currentPlan === "guest"
           ? <button className="btn btn-outline btn-sm" onClick={onSignUp}>{t("signUp")}</button>

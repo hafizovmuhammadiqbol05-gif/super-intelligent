@@ -8,7 +8,7 @@ import { PricingModal } from "./PricingModal";
 import { timeUntil, type Usage } from "./Usage";
 import { fmt } from "@/lib/i18n-plans";
 import { ASSISTANTS, assistantById } from "@/lib/assistants";
-import { ACCEPT } from "@/lib/file-types";
+import { ACCEPT, IMAGE_EXT } from "@/lib/file-types";
 import { MAX_FILES_PER_MESSAGE, MAX_UPLOAD_BYTES } from "@/lib/plans";
 import type { PublicUser } from "@/lib/client-api";
 
@@ -74,6 +74,7 @@ export default function Chat() {
   const [pricingOpen, setPricingOpen] = useState(false);
   const [usage, setUsage] = useState<Usage | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [features, setFeatures] = useState({ images: false, webSearch: false }); // off until their keys are in .env
   const [pending, setPending] = useState<PendingFile[]>([]);
   const [assistant, setAssistant] = useState<string>("general");     // chosen for the next new chat
   const [convAssistant, setConvAssistant] = useState<string | null>(null); // assistant of the open chat
@@ -81,6 +82,7 @@ export default function Chat() {
   const [dragging, setDragging] = useState(false);
   const [aspect, setAspect] = useState<(typeof ASPECT_OPTIONS)[number]>("1:1");
   const [webOn, setWebOn] = useState<boolean>(() => store.get("web", false));
+  useEffect(() => { if (!features.images && mode === "image") setMode("fast"); }, [features.images, mode]);
   const installEvt = useRef<any>(null);
   const [canInstall, setCanInstall] = useState(false);
   useEffect(() => { store.set("web", webOn); }, [webOn]);
@@ -135,7 +137,7 @@ export default function Chat() {
   }, []);
   const loadMe = useCallback(async () => {
     const r = await fetch("/api/auth/me").then((r) => r.json()).catch(() => null);
-    if (r) { setUser(r.user); setGoogleEnabled(r.googleEnabled); setIsAdmin(!!r.isAdmin); }
+    if (r) { setUser(r.user); setGoogleEnabled(r.googleEnabled); setIsAdmin(!!r.isAdmin); if (r.features) setFeatures(r.features); }
   }, []);
   const loadUsage = useCallback(async () => {
     const r = await fetch("/api/usage").then((r) => r.json()).catch(() => null);
@@ -311,6 +313,7 @@ export default function Chat() {
     for (const original of incoming.slice(0, Math.max(0, room))) {
       const localId = uid();
       const isImage = original.type.startsWith("image/");
+      if (isImage && !features.images) { setPending((p) => [...p, { localId, name: original.name, size: original.size, status: "error", error: t("err_images_not_configured") }]); continue; }
       // Photos are shrunk in the browser first: faster uploads, cheaper analysis, less storage.
       const file = isImage ? await shrinkImage(original) : original;
       const preview = isImage ? URL.createObjectURL(file) : undefined;
@@ -491,7 +494,7 @@ export default function Chat() {
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
             </button>
             <div className="mode-switch" role="radiogroup" aria-label="Mode">
-              {MODES.map(({ id: m, icon }) => (
+              {MODES.filter(({ id }) => id !== "image" || features.images).map(({ id: m, icon }) => (
                 <button key={m} role="radio" aria-checked={mode === m} className={mode === m ? "active" : ""} onClick={() => setMode(m)}>
                   <span>{icon}</span> <span className="mode-label">{t(m)}</span>
                 </button>
@@ -564,7 +567,7 @@ export default function Chat() {
                       {m.limit ? (
                         <div className="limit-card" role="alert">
                           <strong>{t("limitTitle")}</strong>
-                          <p>{fmt(t("limitBody"), { n: m.limit.limit, mode: t(m.limit.mode) })} {fmt(t("limitResets"), { time: timeUntil(m.limit.resetsAt) })}</p>
+                          <p>{fmt(t("limitBody"), { n: m.limit.limit, mode: t(m.limit.mode === "search" ? "searchMode" : m.limit.mode) })} {fmt(t("limitResets"), { time: timeUntil(m.limit.resetsAt) })}</p>
                           {m.limit.plan === "guest" && <p>{t("limitGuest")}</p>}
                           <div className="limit-actions">
                             {m.limit.plan === "guest"
@@ -645,12 +648,12 @@ export default function Chat() {
               </div>
             )}
             <form className="composer" onSubmit={(e) => { e.preventDefault(); busy ? stop() : send(input); }}>
-              <input ref={fileInputRef} type="file" multiple accept={ACCEPT} hidden
+              <input ref={fileInputRef} type="file" multiple accept={features.images ? ACCEPT : ACCEPT.split(",").filter((x) => !IMAGE_EXT.includes(x)).join(",")} hidden
                 onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
               <button type="button" className="icon-btn attach" onClick={() => fileInputRef.current?.click()} aria-label={t("attach")} title={t("attach")}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5" /></svg>
               </button>
-              {mode !== "image" && (
+              {mode !== "image" && features.webSearch && (
                 <button type="button" className={`web-toggle${webOn ? " on" : ""}`} onClick={() => setWebOn((v) => !v)}
                   aria-pressed={webOn} title={t("webTitle")} aria-label={t("webTitle")}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" /></svg>
@@ -692,7 +695,7 @@ export default function Chat() {
           onTeamChanged={() => { loadMe(); loadUsage(); }} />
       )}
       {pricingOpen && (
-        <PricingModal currentPlan={usage?.plan ?? (user && !user.isAnonymous ? user.plan : "guest")} t={t} lang={lang}
+        <PricingModal features={features} currentPlan={usage?.plan ?? (user && !user.isAnonymous ? user.plan : "guest")} t={t} lang={lang}
           onClose={() => setPricingOpen(false)} onSignUp={() => { setPricingOpen(false); setAuthView("signup"); }}
           onTeam={() => { setPricingOpen(false); setSettingsOpen(true); }} />
       )}

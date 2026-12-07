@@ -7,14 +7,14 @@ export const IMAGE_STRINGS: Record<string, Record<string, string>> = {
     err_image_blocked: "That image can't be created. Please try a different description.", err_image_provider_error: "The image service is unavailable. Please try again.",
     err_image_failed: "The image couldn't be created. Please try again.", err_limit_reached: "You've reached today's limit for this.", analyzingPhoto: "Looking at photo…",
     web: "Web", webTitle: "Search the web for up-to-date answers", searching: "Searching the web…", sources: "Sources", usage_search: "Web searches",
-    featSearch: "{n} web searches a day", search: "web search", searchFailed: "Web search didn't work this time, so SI answered without it.",
+    featSearch: "{n} web searches a day", searchMode: "web search", searchFailed: "Web search didn't work this time, so SI answered without it.",
     err_search_not_configured: "Web search isn't available yet.",
     installApp: "Install app", iosInstall: "To install: tap the Share button, then “Add to Home Screen”.",
   },
   es: {
     installApp: "Instalar app", iosInstall: "Para instalar: toca Compartir y luego «Añadir a pantalla de inicio».",
     web: "Web", webTitle: "Buscar en la web respuestas actualizadas", searching: "Buscando en la web…", sources: "Fuentes", usage_search: "Búsquedas web",
-    featSearch: "{n} búsquedas web al día", search: "búsqueda web", searchFailed: "La búsqueda web falló esta vez; SI respondió sin ella.",
+    featSearch: "{n} búsquedas web al día", searchMode: "búsqueda web", searchFailed: "La búsqueda web falló esta vez; SI respondió sin ella.",
     err_search_not_configured: "La búsqueda web aún no está disponible.",
     image: "Imagen", imagePh: "Describe la imagen que quieres crear…", creatingImage: "Creando tu imagen…", download: "Descargar",
     usage_vision: "Fotos analizadas", usage_image: "Imágenes creadas", featVision: "{n} fotos analizadas al día", featImages: "{n} imágenes creadas al día",
@@ -25,7 +25,7 @@ export const IMAGE_STRINGS: Record<string, Record<string, string>> = {
   fr: {
     installApp: "Installer l'app", iosInstall: "Pour installer : touchez Partager, puis « Sur l'écran d'accueil ».",
     web: "Web", webTitle: "Chercher sur le web des réponses à jour", searching: "Recherche sur le web…", sources: "Sources", usage_search: "Recherches web",
-    featSearch: "{n} recherches web par jour", search: "recherche web", searchFailed: "La recherche web a échoué ; SI a répondu sans elle.",
+    featSearch: "{n} recherches web par jour", searchMode: "recherche web", searchFailed: "La recherche web a échoué ; SI a répondu sans elle.",
     err_search_not_configured: "La recherche web n'est pas encore disponible.",
     image: "Image", imagePh: "Décrivez l'image que vous voulez créer…", creatingImage: "Création de votre image…", download: "Télécharger",
     usage_vision: "Photos analysées", usage_image: "Images créées", featVision: "{n} photos analysées par jour", featImages: "{n} images créées par jour",
@@ -36,7 +36,7 @@ export const IMAGE_STRINGS: Record<string, Record<string, string>> = {
   de: {
     installApp: "App installieren", iosInstall: "So installierst du: Tippe auf Teilen und dann auf „Zum Home-Bildschirm“.",
     web: "Web", webTitle: "Im Web nach aktuellen Antworten suchen", searching: "Suche im Web…", sources: "Quellen", usage_search: "Websuchen",
-    featSearch: "{n} Websuchen pro Tag", search: "Websuche", searchFailed: "Die Websuche hat diesmal nicht geklappt; SI hat ohne sie geantwortet.",
+    featSearch: "{n} Websuchen pro Tag", searchMode: "Websuche", searchFailed: "Die Websuche hat diesmal nicht geklappt; SI hat ohne sie geantwortet.",
     err_search_not_configured: "Die Websuche ist noch nicht verfügbar.",
     image: "Bild", imagePh: "Beschreibe das Bild, das du erstellen möchtest…", creatingImage: "Dein Bild wird erstellt…", download: "Herunterladen",
     usage_vision: "Analysierte Fotos", usage_image: "Erstellte Bilder", featVision: "{n} Fotoanalysen pro Tag", featImages: "{n} Bilder pro Tag erstellen",
@@ -47,7 +47,7 @@ export const IMAGE_STRINGS: Record<string, Record<string, string>> = {
   ru: {
     installApp: "Установить приложение", iosInstall: "Чтобы установить: нажмите «Поделиться», затем «На экран „Домой“».",
     web: "Веб", webTitle: "Искать свежие ответы в интернете", searching: "Ищу в интернете…", sources: "Источники", usage_search: "Веб-поиск",
-    featSearch: "{n} веб-поисков в день", search: "веб-поиск", searchFailed: "Поиск в интернете не сработал, SI ответил без него.",
+    featSearch: "{n} веб-поисков в день", searchMode: "веб-поиск", searchFailed: "Поиск в интернете не сработал, SI ответил без него.",
     err_search_not_configured: "Веб-поиск пока недоступен.",
     image: "Картинка", imagePh: "Опишите изображение, которое хотите создать…", creatingImage: "Создаю изображение…", download: "Скачать",
     usage_vision: "Анализ фото", usage_image: "Создано изображений", featVision: "{n} фото для анализа в день", featImages: "{n} изображений в день",
@@ -58,7 +58,7 @@ export const IMAGE_STRINGS: Record<string, Record<string, string>> = {
   uz: {
     installApp: "Ilovani oʻrnatish", iosInstall: "Oʻrnatish uchun: «Ulashish» tugmasini, soʻng «Bosh ekranga qoʻshish»ni bosing.",
     web: "Veb", webTitle: "Internetdan yangi maʼlumot qidirish", searching: "Internetda qidirilmoqda…", sources: "Manbalar", usage_search: "Veb-qidiruvlar",
-    featSearch: "Kuniga {n} ta veb-qidiruv", search: "veb-qidiruv", searchFailed: "Internetda qidirib boʻlmadi, SI usiz javob berdi.",
+    featSearch: "Kuniga {n} ta veb-qidiruv", searchMode: "veb-qidiruv", searchFailed: "Internetda qidirib boʻlmadi, SI usiz javob berdi.",
     err_search_not_configured: "Veb-qidiruv hali mavjud emas.",
     image: "Rasm", imagePh: "Yaratmoqchi boʻlgan rasmni tasvirlab bering…", creatingImage: "Rasm yaratilmoqda…", download: "Yuklab olish",
     usage_vision: "Tahlil qilingan suratlar", usage_image: "Yaratilgan rasmlar", featVision: "Kuniga {n} ta surat tahlili", featImages: "Kuniga {n} ta rasm yaratish",
@@ -69,7 +69,7 @@ export const IMAGE_STRINGS: Record<string, Record<string, string>> = {
   tr: {
     installApp: "Uygulamayı yükle", iosInstall: "Yüklemek için: Paylaş'a, ardından \"Ana Ekrana Ekle\"ye dokun.",
     web: "Web", webTitle: "Güncel yanıtlar için web'de ara", searching: "Web'de aranıyor…", sources: "Kaynaklar", usage_search: "Web aramaları",
-    featSearch: "Günde {n} web araması", search: "web araması", searchFailed: "Web araması bu sefer çalışmadı; SI onsuz yanıtladı.",
+    featSearch: "Günde {n} web araması", searchMode: "web araması", searchFailed: "Web araması bu sefer çalışmadı; SI onsuz yanıtladı.",
     err_search_not_configured: "Web araması henüz kullanılamıyor.",
     image: "Görsel", imagePh: "Oluşturmak istediğin görseli anlat…", creatingImage: "Görselin oluşturuluyor…", download: "İndir",
     usage_vision: "Analiz edilen fotoğraflar", usage_image: "Oluşturulan görseller", featVision: "Günde {n} fotoğraf analizi", featImages: "Günde {n} görsel oluşturma",
@@ -80,7 +80,7 @@ export const IMAGE_STRINGS: Record<string, Record<string, string>> = {
   ar: {
     installApp: "تثبيت التطبيق", iosInstall: "للتثبيت: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».",
     web: "الويب", webTitle: "البحث في الويب عن إجابات حديثة", searching: "جارٍ البحث في الويب…", sources: "المصادر", usage_search: "عمليات البحث",
-    featSearch: "{n} عملية بحث يوميًا", search: "البحث في الويب", searchFailed: "تعذّر البحث في الويب هذه المرة، فأجاب SI بدونه.",
+    featSearch: "{n} عملية بحث يوميًا", searchMode: "البحث في الويب", searchFailed: "تعذّر البحث في الويب هذه المرة، فأجاب SI بدونه.",
     err_search_not_configured: "البحث في الويب غير متاح بعد.",
     image: "صورة", imagePh: "صف الصورة التي تريد إنشاءها…", creatingImage: "جارٍ إنشاء صورتك…", download: "تنزيل",
     usage_vision: "صور تم تحليلها", usage_image: "صور تم إنشاؤها", featVision: "تحليل {n} صورة يوميًا", featImages: "إنشاء {n} صورة يوميًا",
@@ -91,7 +91,7 @@ export const IMAGE_STRINGS: Record<string, Record<string, string>> = {
   hi: {
     installApp: "ऐप इंस्टॉल करें", iosInstall: "इंस्टॉल करने के लिए: शेयर बटन दबाएँ, फिर “होम स्क्रीन पर जोड़ें”।",
     web: "वेब", webTitle: "ताज़ा जवाबों के लिए वेब पर खोजें", searching: "वेब पर खोज रहे हैं…", sources: "स्रोत", usage_search: "वेब खोज",
-    featSearch: "रोज़ {n} वेब खोज", search: "वेब खोज", searchFailed: "इस बार वेब खोज नहीं हो सकी, इसलिए SI ने उसके बिना जवाब दिया।",
+    featSearch: "रोज़ {n} वेब खोज", searchMode: "वेब खोज", searchFailed: "इस बार वेब खोज नहीं हो सकी, इसलिए SI ने उसके बिना जवाब दिया।",
     err_search_not_configured: "वेब खोज अभी उपलब्ध नहीं है।",
     image: "चित्र", imagePh: "जो चित्र बनाना है उसका वर्णन करें…", creatingImage: "आपका चित्र बन रहा है…", download: "डाउनलोड",
     usage_vision: "विश्लेषित फ़ोटो", usage_image: "बनाए गए चित्र", featVision: "रोज़ {n} फ़ोटो विश्लेषण", featImages: "रोज़ {n} चित्र बनाएँ",
@@ -102,7 +102,7 @@ export const IMAGE_STRINGS: Record<string, Record<string, string>> = {
   zh: {
     installApp: "安装应用", iosInstall: "安装方法：点击“分享”按钮，然后选择“添加到主屏幕”。",
     web: "联网", webTitle: "联网搜索最新信息", searching: "正在联网搜索…", sources: "来源", usage_search: "联网搜索",
-    featSearch: "每天 {n} 次联网搜索", search: "联网搜索", searchFailed: "本次联网搜索失败，SI 已在不联网的情况下回答。",
+    featSearch: "每天 {n} 次联网搜索", searchMode: "联网搜索", searchFailed: "本次联网搜索失败，SI 已在不联网的情况下回答。",
     err_search_not_configured: "联网搜索暂未开放。",
     image: "图片", imagePh: "描述你想生成的图片…", creatingImage: "正在生成图片…", download: "下载",
     usage_vision: "照片分析", usage_image: "图片生成", featVision: "每天分析 {n} 张照片", featImages: "每天生成 {n} 张图片",
