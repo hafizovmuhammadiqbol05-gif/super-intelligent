@@ -4,6 +4,7 @@ import fs from "fs";
 import readline from "readline";
 
 const SERVICES = [
+  { key: "DEEPSEEK_API_KEY", name: "DeepSeek (AI chat)", prefix: "sk-", where: "https://platform.deepseek.com/api_keys → Create new API key" },
   { key: "GEMINI_API_KEY", name: "Google Gemini (photos & images)", prefix: "AIza", where: "https://aistudio.google.com/apikey → Create API key" },
   { key: "TAVILY_API_KEY", name: "Tavily (web search)", prefix: "tvly-", where: "https://app.tavily.com → copy the key on the home page" },
 ];
@@ -25,7 +26,7 @@ for (const s of SERVICES) {
   for (;;) {
     const v = (await ask(`  Paste ${s.key}: `)).trim().replace(/^["']|["']$/g, "");
     if (!v) { console.log("  skipped\n"); break; }
-    if (v.startsWith("sk-")) { console.log("  ✋ That is a DeepSeek key (starts with sk-). Copy the key from the site above instead.\n"); continue; }
+    if (v.startsWith("sk-") && s.prefix !== "sk-") { console.log("  ✋ That is a DeepSeek key (starts with sk-). Copy the key from the site above instead.\n"); continue; }
     if (!v.startsWith(s.prefix)) { console.log(`  ✋ A ${s.name} key starts with "${s.prefix}". This one starts with "${v.slice(0, 4)}…". Please copy it again.\n`); continue; }
     if (/\s/.test(v)) { console.log("  ✋ The key contains spaces — copy it again.\n"); continue; }
     save(s.key, v);
